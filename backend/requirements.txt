@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+langchain
+langchain-openai
+langchain-community
+langchain-core
+supabase
+python-dotenv
+httpx
+pypdf
+docx2txt
+faiss-cpu

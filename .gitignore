@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Variables d'environnement (NE JAMAIS POUSSER !)
+.env
+.env.local
+.env.production
+
+# Données et vectorstore (fichiers lourds)
+backend/data/
+backend/vectorstore/
+backend/tmp_data/
+
+# Node.js (frontend)
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/dist/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+*.log
