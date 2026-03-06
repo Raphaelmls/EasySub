@@ -12,4 +12,3 @@ tiktoken
 python-multipart
 python-docx
 pypdf
-langchain-classic
