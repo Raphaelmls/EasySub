@@ -33,11 +33,12 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000",   # React Vite
-        "http://localhost:5173",   # React Vite (autre port courant)
-        "http://localhost:8080",   # Alternative
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://localhost:8080",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
+        "https://easy-sub.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
