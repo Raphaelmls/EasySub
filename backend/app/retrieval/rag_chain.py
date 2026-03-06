@@ -11,7 +11,7 @@ from typing import Any, Optional
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI  # type: ignore
 from langchain_core.documents import Document  # type: ignore
 from langchain_core.prompts import PromptTemplate, ChatPromptTemplate  # type: ignore
-from langchain_classic.chains.combine_documents import create_stuff_documents_chain  # type: ignore
+from langchain.chains.combine_documents import create_stuff_documents_chain  # type: ignore
 from supabase.client import create_client  # type: ignore
 from pydantic import SecretStr  # type: ignore
 

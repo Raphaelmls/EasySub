@@ -208,7 +208,7 @@ function SignupModal({ onClose, onUnlock, aidCount, totalGain }) {
   );
 }
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = '';
 
 export default function App() {
   // ─── States pour le Flux Utilisateur ──────────────────────────────────
@@ -248,7 +248,7 @@ export default function App() {
   useEffect(() => {
     const checkServer = async () => {
       try {
-        const r = await fetch('http://localhost:8000/api/health');
+        const r = await fetch(`${API_BASE}/api/health`);
         if (r.ok) {
           const d = await r.json();
           setServerStatus(d.vectorstore_ready

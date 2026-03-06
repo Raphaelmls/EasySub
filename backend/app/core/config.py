@@ -17,9 +17,10 @@ TOP_K: int = int(os.getenv("TOP_K", "5"))
 CHUNK_SIZE: int = int(os.getenv("CHUNK_SIZE", "800"))
 CHUNK_OVERLAP: int = int(os.getenv("CHUNK_OVERLAP", "150"))
 
-# --- Chemins FAISS (Backup local) ---
-DATA_DIR: str = os.getenv("DATA_DIR", "./data")
-VECTORSTORE_DIR: str = os.getenv("VECTORSTORE_DIR", "./vectorstore")
+# --- Chemins de fichiers (Relatifs au dossier backend) ---
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR: str = os.getenv("DATA_DIR", os.path.join(BASE_DIR, "data"))
+VECTORSTORE_DIR: str = os.getenv("VECTORSTORE_DIR", os.path.join(BASE_DIR, "vectorstore"))
 
 # --- Supabase ---
 SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
