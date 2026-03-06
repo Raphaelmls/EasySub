@@ -1,13 +1,8 @@
 {
-    "version": 2,
     "rewrites": [
         {
             "source": "/api/(.*)",
             "destination": "backend/main.py"
-        },
-        {
-            "source": "/((?!api/).*)",
-            "destination": "frontend/$1"
         }
     ]
 }

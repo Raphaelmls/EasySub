@@ -208,7 +208,7 @@ function SignupModal({ onClose, onUnlock, aidCount, totalGain }) {
   );
 }
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export default function App() {
   // ─── States pour le Flux Utilisateur ──────────────────────────────────
