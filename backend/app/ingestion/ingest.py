@@ -21,6 +21,7 @@ from langchain_community.document_loaders import (  # type: ignore
     TextLoader,
     Docx2txtLoader,
 )
+from langchain_core.documents import Document  # type: ignore
 from langchain_text_splitters import RecursiveCharacterTextSplitter  # type: ignore
 from langchain_openai import OpenAIEmbeddings  # type: ignore
 from langchain_community.vectorstores import SupabaseVectorStore  # type: ignore
@@ -48,65 +49,71 @@ LOADERS = {
 }
 
 
+import json
+
 def load_documents(source_dir: str) -> list:
-    """Charge tous les documents supportés depuis source_dir."""
-    documents = []
+    """Charge les documents, avec un traitement spécial pour bdd2.json."""
+    data_to_ingest = []
     source_path = Path(source_dir)
+    bdd2_path = source_path / "bdd2.json"
 
-    if not source_path.exists():
-        print(f"⚠️  Le dossier {source_dir} n'existe pas. Création...")
-        source_path.mkdir(parents=True, exist_ok=True)
-        print(f"📁 Dossier créé : {source_dir}")
-        print("   → Dépose tes fichiers (PDF, TXT, MD, DOCX, JSON) dans ce dossier puis relance l'ingestion.")
-        return []
-
-    found_files = list(source_path.rglob("*"))
-    supported = [f for f in found_files if f.suffix.lower() in LOADERS and f.is_file()]
-
-    if not supported:
-        print(f"⚠️  Aucun fichier supporté trouvé dans {source_dir}")
-        print(f"   Extensions acceptées : {', '.join(LOADERS.keys())}")
-        return []
-
-    print(f"📂 {len(supported)} fichier(s) trouvé(s) dans {source_dir}")
-
-    for file_path in supported:
-        loader_class = LOADERS[file_path.suffix.lower()]
+    if bdd2_path.exists():
+        print(f"📦 Traitement de la base structurée : {bdd2_path.name}")
         try:
-            if file_path.suffix.lower() in [".txt", ".json", ".md"]:
-                loader = loader_class(str(file_path), encoding="utf-8", autodetect_encoding=True)
-            else:
-                loader = loader_class(str(file_path))
-            docs = loader.load()
-            # Ajouter métadonnées
-            for doc in docs:
-                doc.metadata["source_file"] = file_path.name
-                doc.metadata["file_path"] = str(file_path)
-            documents.extend(docs)
-            print(f"   ✅ {file_path.name} ({len(docs)} page(s)/section(s))")
+            with open(bdd2_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                aides = data.get("aides", [])
+                for aide in aides:
+                    hard = aide.get("hard", {})
+                    filt = aide.get("filter", {})
+                    
+                    vector_text = (
+                        f"Titre : {filt.get('title')}\n"
+                        f"Description : {filt.get('description_short')}\n"
+                        f"Éligibilité : {filt.get('eligibility_text')}\n"
+                        f"Mots-clés : {', '.join(filt.get('keywords', []))}"
+                    )
+                    
+                    metadata = {
+                        "id": aide.get("id"),
+                        "url": filt.get("url"),
+                        "amount_text": filt.get("amount_text_raw"),
+                        "authority": aide.get("source", {}).get("authority"),
+                        "aid_form": hard.get("aid_form"),
+                        "domain_primary": hard.get("domain_primary")
+                    }
+                    
+                    # On garde la chaîne brute (ex: "TPE/PME/ETI") pour le filtrage SQL flexible
+                    normalized_size = hard.get("company_size", "")
+
+
+                    # On stocke tout dans un dictionnaire simple pour l'ingestion
+                    entry = {
+                        "content": vector_text,
+                        "metadata": metadata,
+                        "sql_columns": {
+                            "region_codes": hard.get("coverage", {}).get("insee_region_codes", []),
+                            "dept_codes": hard.get("coverage", {}).get("departement_codes", []),
+                            "beneficiaries": hard.get("beneficiaries", []),
+                            "naf_included": hard.get("naf", {}).get("included_prefixes", []),
+                            "naf_excluded": hard.get("naf", {}).get("excluded_prefixes", []),
+                            "company_size": normalized_size,
+                            "budget_min": hard.get("financial", {}).get("project_budget_min_eur"),
+                            "aid_type": hard.get("aid_type_clear")
+                        }
+                    }
+
+                    data_to_ingest.append(entry)
+            print(f"   ✅ {len(aides)} aides chargées de bdd2.json")
         except Exception as e:
-            print(f"   ❌ Erreur sur {file_path.name} : {e}")
+            print(f"   ❌ Erreur lors de la lecture de bdd2.json : {e}")
 
-    return documents
-
-
-def split_documents(documents: list) -> list:
-    """Découpe les documents en chunks."""
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE,
-        chunk_overlap=CHUNK_OVERLAP,
-        length_function=len,
-        separators=["\n\n", "\n", ". ", " ", ""],
-    )
-    chunks = splitter.split_documents(documents)
-    print(f"\n✂️  Découpage : {len(documents)} doc(s) → {len(chunks)} chunk(s)")
-    print(f"   (chunk_size={CHUNK_SIZE}, chunk_overlap={CHUNK_OVERLAP})")
-    return chunks
+    return data_to_ingest
 
 
-def build_vectorstore(chunks: list, persist_dir: str):
-    """Génère les embeddings et stocke dans Supabase."""
-    print(f"\n🔢 Génération des embeddings ({EMBEDDING_MODEL}) et envoi vers Supabase ({SUPABASE_URL})...")
+def build_vectorstore(data_entries: list, persist_dir: str):
+    """Génère les embeddings et stocke dans les colonnes spécifiques de Supabase."""
+    print(f"\n🔢 Génération des embeddings et envoi vers Supabase (Architecture Hard-Filters)...")
 
     if not SUPABASE_URL or not SUPABASE_KEY:
         print("❌ Erreur: SUPABASE_URL ou SUPABASE_KEY manquante.")
@@ -119,25 +126,47 @@ def build_vectorstore(chunks: list, persist_dir: str):
 
     supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
     
-    print(f"🚀 Envoi de {len(chunks)} morceaux de texte vers la table 'documents'...")
+    print("🧹 Nettoyage de la base existante...")
+    supabase.table("documents").delete().neq("id", "00000000-0000-0000-0000-000000000000").execute()
+
+    print(f"🚀 Envoi de {len(data_entries)} aides vers Supabase...")
     
-    try:
-        vectorstore = SupabaseVectorStore.from_documents(
-            chunks,
-            embeddings,
-            client=supabase,
-            table_name="documents",
-            query_name="match_documents",
-            chunk_size=100, # Envoyer par paquets plus petits pour éviter les timeouts
-        )
-        print(f"✅ Documents stockés avec succès dans Supabase !")
-        return vectorstore
-    except Exception as e:
-        print(f"❌ Erreur lors de l'envoi à Supabase : {e}")
-        traceback.print_exc()
-        if "match_documents" in str(e):
-            print("\n💡 ASTUCE: L'erreur indique probablement que vous n'avez pas encore créé la fonction 'match_documents' dans SQL Editor sur Supabase.")
-        raise e
+    for entry in data_entries:
+        # 1. Générer le vecteur
+        vec = embeddings.embed_query(entry["content"])
+        
+        # 2. Préparer l'insertion
+        sql = entry["sql_columns"]
+        payload = {
+            "content": entry["content"],
+            "metadata": entry["metadata"],
+            "embedding": vec,
+            "region_codes": sql.get("region_codes"),
+            "dept_codes": sql.get("dept_codes"),
+            "beneficiaries": sql.get("beneficiaries"),
+            "naf_included": sql.get("naf_included"),
+            "naf_excluded": sql.get("naf_excluded"),
+            "company_size": sql.get("company_size"),
+            "budget_min": sql.get("budget_min"),
+            "aid_type": sql.get("aid_type")
+        }
+        
+        try:
+            supabase.table("documents").insert(payload).execute()
+        except Exception as e:
+            print(f"   ❌ Erreur sur aide '{entry['metadata'].get('id')}': {e}")
+            # Accès sécurisé aux attributs d'erreur Supabase/Postgrest s'ils existent
+            msg = getattr(e, 'message', None)
+            det = getattr(e, 'details', None)
+            hnt = getattr(e, 'hint', None)
+            if msg: print(f"      Message: {msg}")
+            if det: print(f"      Details: {det}")
+            if hnt: print(f"      Hint: {hnt}")
+
+
+    print(f"✅ Ingestion terminée. La base est prête pour le matching industriel !")
+
+
 
 
 def run_ingestion(source_dir: str = DATA_DIR, persist_dir: str = VECTORSTORE_DIR):
@@ -151,14 +180,8 @@ def run_ingestion(source_dir: str = DATA_DIR, persist_dir: str = VECTORSTORE_DIR
     if not docs:
         return
 
-    # 2. Découper
-    chunks = split_documents(docs)
-    if not chunks:
-        print("❌ Aucun chunk généré. Vérifier les documents.")
-        return
-
     # 3. Vectoriser et persister
-    build_vectorstore(chunks, persist_dir)
+    build_vectorstore(docs, persist_dir)
 
     print("\n" + "=" * 55)
     print("  ✅ Ingestion terminée avec succès !")

@@ -1,0 +1,10 @@
+backend/.venv
+frontend/node_modules
+frontend/dist
+.git
+__pycache__
+.pytest_cache
+.vscode
+.gemini
+Documentation
+*.pyc

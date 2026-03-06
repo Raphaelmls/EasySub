@@ -1,5 +1,5 @@
 """
-Point d'entrée principal du backend — Projet RAG "Boite tah les fous"
+Point d'entrée principal du backend — Projet RAG "EasySub"
 
 Lancement :
     uvicorn main:app --reload --port 8000
@@ -15,7 +15,7 @@ from app.api.routes import router
 
 # ── Application FastAPI ────────────────────────────────────────────────────────
 app = FastAPI(
-    title="🤖 Boite tah les fous — RAG API",
+    title="🤖 EasySub — RAG API",
     description=(
         "API backend pour le chatbot RAG.\n\n"
         "**Workflow :**\n"
@@ -25,7 +25,7 @@ app = FastAPI(
     ),
     version="1.0.0",
     contact={
-        "name": "Équipe Boite tah les fous",
+        "name": "Équipe EasySub",
     },
 )
 
@@ -52,7 +52,7 @@ app.include_router(router)
 @app.get("/", tags=["Accueil"])
 async def root():
     return {
-        "message": "🤖 Boite tah les fous — RAG API opérationnelle !",
+        "message": "🤖 EasySub — RAG API opérationnelle !",
         "docs": "http://localhost:8000/docs",
         "health": "http://localhost:8000/api/health",
     }

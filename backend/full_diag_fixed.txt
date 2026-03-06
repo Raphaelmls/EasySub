@@ -1,0 +1,129 @@
+--- DIAGNOSTIC RECHERCHE EXPLORATOIRE ---
+{
+  "company_name": "Diagnostic Corp",
+  "company_size": "TPE",
+  "company_age": "+ de 3 ans",
+  "company_region": "75",
+  "company_dept": "33",
+  "company_naf": "47.11D",
+  "role": "Dirigeant d'entreprise",
+  "project_title": "",
+  "project_description": "",
+  "project_domain": "",
+  "project_budget": ""
+}
+
+--- RÉSULTAT OBTENU ---
+Nombre de documents trouvés via RAG: 16
+Réponse IA:
+## Aide aux commerces TPE & services du quotidien
+**Description :** Aide pour les TPE dans le domaine du commerce et des services du quotidien, visant à financer des dépenses éligibles liées au matériel et à l'immatériel indispensable.  
+**Montant :** Non spécifié  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Aide aux commerces
+
+## Aide à l'investissement des transitions - Très Petites Entreprises (TPE)
+**Description :** Aide destinée aux TPE pour des investissements dans divers secteurs, avec un accompagnement préalable requis.  
+**Montant :** Non spécifié  
+**Difficulté :** 4/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Aide à l'investissement
+
+## ADEME — Tremplin pour la transition écologique des PME
+**Description :** Guichet d’aides forfaitaires pour les PME, visant à financer des investissements et études liés à la transition écologique.  
+**Montant :** 2 500€ à 200 000€ HT  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Transition écologique
+
+## Aides à l'embauche en contrat d'apprentissage (aide unique, selon conditions)
+**Description :** Aide financière pour l'embauche d'apprentis, avec des montants variant selon la période et la taille de l'entreprise.  
+**Montant :** Non spécifié  
+**Difficulté :** 2/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Aide à l'embauche
+
+## Aide TPE / PME : Prestation Tremplin Innovation
+**Description :** Aide pour les TPE et PME visant à soutenir l'innovation à travers un diagnostic et des conseils.  
+**Montant :** Non spécifié  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Innovation
+
+## Efficacité hydrique des entreprises
+**Description :** Aide pour les entreprises visant à améliorer leur efficacité hydrique, avec une priorité pour l'industrie.  
+**Montant :** Non spécifié  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Efficacité hydrique
+
+## Investissement en faveur du recyclage et du réemploi des déchets
+**Description :** Aide pour les entreprises, associations et collectivités pour financer des équipements liés au recyclage et au réemploi des déchets.  
+**Montant :** Non spécifié  
+**Difficulté :** 4/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Recyclage
+
+## Améliorez la compétitivité énergétique de votre entreprise
+**Description :** Aide pour les TPE/PME/ETI de production en Nouvelle-Aquitaine pour des études et investissements liés à l'efficacité énergétique.  
+**Montant :** Non spécifié  
+**Difficulté :** 4/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Efficacité énergétique
+
+## Gironde — Subventions pour les communes et leurs groupements
+**Description :** Subventions destinées aux communes et EPCI pour divers projets d'aménagement et d'équipements publics.  
+**Montant :** Non spécifié  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Subventions communales
+
+## Bpifrance — Prêt Vert
+**Description :** Prêt destiné à accompagner les projets de transition écologique et énergétique des entreprises.  
+**Montant :** Non spécifié  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Prêt
+
+## MaPrimeRénov' (ANAH)
+**Description :** Aide nationale pour la rénovation énergétique, avec des conditions basées sur les revenus et le type de travaux.  
+**Montant :** Non spécifié  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Rénovation énergétique
+
+## Fonds européens en Nouvelle-Aquitaine (FEDER / FSE+ / FEADER / FEAMPA)
+**Description :** Aides issues des fonds européens pour des projets innovants et d'emploi, gérées par la Région.  
+**Montant :** Non spécifié  
+**Difficulté :** 4/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Fonds européens
+
+## Certificats d'économie d'énergie (CEE) — prime énergie
+**Description :** Aide pour financer des travaux de rénovation énergétique, proposée par les fournisseurs d'énergie.  
+**Montant :** Non spécifié  
+**Difficulté :** 2/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Rénovation énergétique
+
+## Éco-prêt à taux zéro (éco-PTZ)
+**Description :** Prêt à 0% pour financer des travaux de rénovation énergétique, sous conditions.  
+**Montant :** Non spécifié  
+**Difficulté :** 2/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Prêt
+
+## Innovation numérique responsable
+**Description :** Aide pour des projets numériques responsables, avec un taux de financement maximum de 50%.  
+**Montant :** Non spécifié  
+**Difficulté :** 4/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Innovation numérique
+
+## Fonds vert — accélérer la transition écologique dans les territoires
+**Description :** Programme d'État pour financer des projets locaux de transition écologique.  
+**Montant :** Non spécifié  
+**Difficulté :** 3/5  
+**Lien officiel :** Non fourni  
+**Catégorie :** Transition écologique

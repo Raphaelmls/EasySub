@@ -33,6 +33,22 @@ class ChatResponse(BaseModel):
     sources: list[str]
 
 
+class MatchRequest(BaseModel):
+    company_name:   str = ""
+    company_size:   str = ""
+    company_age:    str = ""
+    company_region: str = ""
+    company_dept:   str = ""
+    company_naf:    str = ""
+    company_sector: str = ""
+    project_title:  str = ""
+    project_description: str = ""
+    project_domain: str = ""
+    project_budget: str = ""
+    role:           str = ""
+
+
+
 class StatusResponse(BaseModel):
     status: str
     message: str
@@ -74,6 +90,30 @@ async def chat(request: ChatRequest):
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erreur lors de la génération : {str(e)}")
+
+
+@router.post("/match", response_model=ChatResponse, tags=["Matching"])
+async def match_subsidies(request: MatchRequest):
+    """
+    Moteur de matching intelligent d'aides/subventions.
+    
+    Reçoit un profil structuré (entreprise + projet) et retourne les aides
+    les plus pertinentes, filtrées par région, taille, âge et thématique.
+    """
+    if not rag_chain.is_ready():
+        raise HTTPException(
+            status_code=503,
+            detail="Le vector store n'est pas initialisé.",
+        )
+
+    try:
+        result = rag_chain.match(request.model_dump())
+        return ChatResponse.model_construct(
+            answer=result["answer"],
+            sources=result["sources"],
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erreur lors du matching : {str(e)}")
 
 
 @router.post("/ingest", tags=["Documents"])
